@@ -1,6 +1,6 @@
-import { AlertTriangle, BookOpen, Cpu, Scale, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, BookOpen, Cpu, ExternalLink, Scale, ShieldAlert } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext.tsx';
-import { PUZZLE_71_ADDRESS } from '../shared/puzzle71.ts';
+import { GITHUB_REPO_URL, PUZZLE_71_ADDRESS } from '../shared/puzzle71.ts';
 
 export function LegalTerms() {
   const { locale } = useLocale();
@@ -78,6 +78,21 @@ export function LegalTerms() {
                   to hold any funds in the future.
                 </>
               )}
+            </p>
+            <p className="pt-1">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-amber-200 underline underline-offset-4 hover:text-[#F7931A]"
+              >
+                <span>
+                  {isCs
+                    ? 'Zkontrolovat otevřený zdrojový kód na GitHubu'
+                    : 'Inspect the open-source code on GitHub'}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </p>
           </div>
         </div>

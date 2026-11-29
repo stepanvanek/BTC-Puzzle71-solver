@@ -1,6 +1,6 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Code2, ExternalLink } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext.tsx';
-import { PUZZLE_71_ADDRESS, PUZZLE_71_HASH160_HEX } from '../shared/puzzle71.ts';
+import { GITHUB_REPO_URL, PUZZLE_71_ADDRESS, PUZZLE_71_HASH160_HEX } from '../shared/puzzle71.ts';
 
 interface HowItWorksProps {
   onOpenTerms?: () => void;
@@ -273,6 +273,33 @@ export function HowItWorks({ onOpenTerms }: HowItWorksProps) {
                 </>
               )}
             </p>
+          </section>
+
+          <section className="space-y-3 border-t border-[#1D2432] pt-5">
+            <h2 className="text-base font-semibold text-slate-100">
+              {isCs
+                ? '6. Otevřený zdrojový kód na GitHubu (Ověřitelnost)'
+                : '6. Open-Source Code on GitHub (Independent Verification)'}
+            </h2>
+            <div className="rounded-lg border border-[#222938] bg-[#0B0E15] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <Code2 className="h-4 w-4 text-[#F7931A] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {isCs
+                    ? 'Kompletní zdrojový kód aplikace — včetně WebGPU WGSL shaderů, matematiky secp256k1, koordinace 2²⁹ bloků i lokálního podpisu bitcoinových transakcí — je veřejně dostupný k nezávislé kontrole nebo vlastnímu spuštění na GitHubu.'
+                    : 'The complete source code — including the WebGPU WGSL compute shaders, secp256k1 math, 2²⁹ block coordination, and local Bitcoin transaction signer — is publicly open source on GitHub for independent review and self-hosting.'}
+                </p>
+              </div>
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#2C364D] bg-[#141925] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-[#F7931A] hover:text-[#F7931A] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>{isCs ? 'Zobrazit na GitHubu' : 'View on GitHub'}</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </section>
         </div>
 

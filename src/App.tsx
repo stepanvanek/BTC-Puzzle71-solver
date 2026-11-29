@@ -61,6 +61,7 @@ import {
   DEMO_PUZZLE_5_TOTAL_KEYS,
   DEMO_PUZZLE_5_UTXO_SATS,
   formatPrivateKeyHex,
+  GITHUB_REPO_URL,
   PUZZLE_71_HASH160_HEX,
 } from './shared/puzzle71.ts';
 import type {
@@ -1384,6 +1385,17 @@ export default function App() {
               ? 'Podmínky užití, vyloučení odpovědnosti a rizika'
               : 'Terms of Use, Disclaimer & Risks'}
           </button>
+          <span aria-hidden="true">·</span>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-300 hover:text-[#F7931A] underline underline-offset-4"
+          >
+            {locale === 'cs'
+              ? 'Otevřený zdrojový kód (GitHub)'
+              : 'Open-Source Code (GitHub)'}
+          </a>
         </p>
       </footer>
       </div>

@@ -1,8 +1,8 @@
-import { AlertTriangle, ArrowRight, CheckCircle2, Cpu, KeyRound, Lock, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Code2, Cpu, KeyRound, Lock, ShieldAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext.tsx';
 import { validateBitcoinAddress } from '../shared/btcAddress.ts';
-import { PUZZLE_71_ADDRESS, PUZZLE_71_HASH160_HEX } from '../shared/puzzle71.ts';
+import { GITHUB_REPO_URL, PUZZLE_71_ADDRESS, PUZZLE_71_HASH160_HEX } from '../shared/puzzle71.ts';
 import { LeaderboardSection } from './LeaderboardSection.tsx';
 import { PuzzleDirectorySection } from './PuzzleDirectorySection.tsx';
 
@@ -216,15 +216,26 @@ export function AddressOnboarding({
                   : 'Provided “as-is”. Built via vibecoding in Google AI Studio — all code was AI-generated and has not yet been reviewed by a human programmer. The user assumes all risks (including GPU/CPU wear and electricity costs).'}
               </span>
             </div>
-            {onOpenTerms && (
-              <button
-                type="button"
-                onClick={onOpenTerms}
-                className="text-amber-300 underline underline-offset-4 hover:text-amber-200 whitespace-nowrap shrink-0 text-left cursor-pointer"
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 shrink-0">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-slate-300 underline underline-offset-4 hover:text-[#F7931A] whitespace-nowrap"
               >
-                {isCs ? 'Podmínky a rizika' : 'Terms & Risks'}
-              </button>
-            )}
+                <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{isCs ? 'Zdrojový kód (GitHub)' : 'Source Code (GitHub)'}</span>
+              </a>
+              {onOpenTerms && (
+                <button
+                  type="button"
+                  onClick={onOpenTerms}
+                  className="text-amber-300 underline underline-offset-4 hover:text-amber-200 whitespace-nowrap shrink-0 text-left cursor-pointer"
+                >
+                  {isCs ? 'Podmínky a rizika' : 'Terms & Risks'}
+                </button>
+              )}
+            </div>
           </div>
         </form>
 
